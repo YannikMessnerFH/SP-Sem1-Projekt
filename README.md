@@ -17,7 +17,7 @@ Das Ziel dieses Projekts ist die Entwicklung eines Algorithmus zur prozeduralen 
 * **Geschlossener Außenrahmen:** Eine durchgehende Außenwand umschließt die gesamte Map (keine Möglichkeit zum Verlassen des Spielfelds außerhalb des Warptunnels).
 * **Geisterhaus (Ghost House):**
   * Zentral in der Mitte der Map platziert.
-  * Innenmaß: `5 × 3` Tiles (bei ungerader Spaltenanzahl) bzw. `6 × 3` Tiles (bei gerader Spaltenanzahl).
+  * Außenmaß: `5 × 3` Tiles (bei ungerader Spaltenanzahl) bzw. `6 × 3` Tiles (bei gerader Spaltenanzahl).
   * Besitzt einen `1` bis `2` Tiles breiten Ausgang an der Oberseite.
   * Das Innere des Geisterhauses kann von Pac-Man nicht betreten werden.
 * **Warptunnel:** Eine direkte Verbindung zwischen dem linken und rechten Spielfeldrand auf Höhe der Mitte des Geisterhauses.
