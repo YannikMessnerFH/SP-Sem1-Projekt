@@ -26,3 +26,7 @@ Das Ziel dieses Projekts ist die Entwicklung eines Algorithmus zur prozeduralen 
   * **Pac-Dots:** Liegen auf allen begehbaren Gang-Feldern (ausgenommen im Inneren und im direkten Rundgang um das Geisterhaus sowie auf anderweitig belegten Startfeldern).
   * **Power-Pellets:** Platziert in den vier äußersten begehbaren Ecken der Map.
   * **Bonus-Frucht:** Spawnt direkt unterhalb des Geisterhauses.
+
+### Generierungsalgorithmus
+Es wird ein Prozeduraler Generierungs-Algorithmus verwendet der vom Geisterhaus aus bis zu dem Map grenzen die Karte generieren wird. Ein Startwert / Seed für den Generator wird vordefiniert, später wird eine Option für Random Seed hinzugefügt.
+Danach wird ein Check durchgeführt ob die Map allen Parametern entspricht und alle Regeln befolgt (kein 2x2 bereich und keine Sackgassen etc.)
