@@ -1,0 +1,13 @@
+// .vscode/tasks.json
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "C: build active file",
+      "type": "process",
+      "command": "gcc",
+      "args": ["-g", "${workspaceFolder}\\Algorithmus.c", "-o", "${workspaceFolder}\\Algorithmus.exe"],
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}
