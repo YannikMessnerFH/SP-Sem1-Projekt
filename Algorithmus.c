@@ -1,24 +1,79 @@
 //Projekt Strukturieretes Programmieren - Projekt Algorithmus
 #include <stdio.h>
 #include <stdbool.h>
-#include <stdlib.h>
 
-int Generator(int height, int width, bool queerformat)
+int Generator(int height, int width, bool queerformat, char Feld[15][15])
 {
     // Function implementation
-    char array[15][15];
+    int ghosthousecenter_w = (width / 2)-1;
+    int ghosthousecenter_h = (height / 2)-1;
+    bool widthisuneven = (width % 2 == 1);
     printf("Generating the game field...\n");
     int row, col;
-    while (True)
+    col = 0;
+    while (col < width) {
+        Feld[row][col] = 'X'; // Top wall
+        col += 1    ;
+    }
+    col = 0;
+    row = 1;
+    while (true)
     {
-        if (row == 0){
-            while (col )
+        if (col == 0)
+        {
+            Feld[row][col] = 'X'; // Left wall
+        }
+
+        else if (col == width - 1)
+        {
+            Feld[row][col] = 'X'; // Right wall
+        }
+        //Ghosthouse Generation Uneven Width
+        else if (row >= ghosthousecenter_h - 1 && row <= ghosthousecenter_h + 1 && col >= ghosthousecenter_w - 2 && col <= ghosthousecenter_w + 2 && widthisuneven)
+        {
+            if ((row == ghosthousecenter_h - 1 && col != ghosthousecenter_w)  || row == ghosthousecenter_h + 1 || col == ghosthousecenter_w - 2 || col == ghosthousecenter_w + 2)
+            {
+                Feld[row][col] = 'X'; // Ghosthouse Wall
+            }
+            
+            else
+            {
+                Feld[row][col] = 'G'; // Ghosthouse Walkable Field
+            }
+        }
+        // Warp Portal Generation
+        /*
+        else if (row == ghosthousecenter_h && col == ghosthousecenter_w)
+        {
+            Feld[row][col] = 'I'; // Warp Portal
+        }
+        */
+        else if (Feld[row-1][col-1] == 'O' && Feld[row-1][col] == 'O' && Feld[row][col-1] == 'O')
+        {
+            //2x2 block of walkable fields detected, place a wall to prevent it
+            Feld[row][col] = 'X'; // Wall
+        }
+        
+        else if (row == height - 1)
+        {
+            Feld[row][col] = 'X'; // Bottom wall
+        }
+        else{
+            Feld[row][col] = 'O'; // Walkable field
         }
         // Generate the game field based on height, width, and format
         // Fill the array with appropriate characters
         // For example, 'X' for walls, 'O' for walkable fields, etc.
         // This is a placeholder for the actual generation logic
-        break; // Exit the loop after generation
+        // Exit the loop after generation
+        if (row == height - 1 && col == width - 1) {
+            break; // Exit the loop after filling the last cell
+        }
+        col += 1;
+        if (col == width) {
+            col = 0;
+            row += 1;
+        }
     }
     return 0;
 }
@@ -27,8 +82,8 @@ int main()
 {
     int height, width;
     char formatChoice;
-    char array[15][15];
-    bool queerformat
+    char Feld[15][15];
+    bool queerformat;
     while (true) {
         printf("Wollen sie im normalen Format oder im Queer Format generieren? (n/q): ");    
         scanf(" %c", &formatChoice);
@@ -91,7 +146,7 @@ int main()
             }
         }
     }
-    Generator(height, width, queerformat);
+    Generator(height, width, queerformat, Feld);
     printf("Spielfeld wurde generiert.\n");
     printf("Wollen Sie das Spielfeld anzeigen? (j/n): ");
     char choice;
@@ -105,7 +160,7 @@ int main()
         {
             for (int j = 0; j < width; j++)
             {
-                printf("%c ", array[i][j]);
+                printf("%c ", Feld[i][j]);
             }
             printf("\n    ");
         }
