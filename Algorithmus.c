@@ -2,11 +2,9 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-int CreateGhosthouse(int withisuneven, int ghosthousecenter_w, int ghosthousecenter_h, char Feld[60][60])
+int CreateGhosthouse(bool widthisuneven, int ghosthousecenter_w, int ghosthousecenter_h, char Feld[60][60])
 {
     // Function implementation
-    int col = 0;
-    int row = 0;
     int i;
     //Ghosthouse Generation
     while (true)
@@ -47,7 +45,7 @@ int CreateGhosthouse(int withisuneven, int ghosthousecenter_w, int ghosthousecen
             i = -2;
             while (i <= 2)
             {
-                Feld[ghosthousecenter_h-i][ghosthousecenter_w + 3] = 'O'; // Top Wall of the ghost house
+                Feld[ghosthousecenter_h-i][ghosthousecenter_w - 3] = 'O'; // Top Wall of the ghost house
                 i += 1;
             }
             i = -2;
@@ -96,13 +94,13 @@ int CreateGhosthouse(int withisuneven, int ghosthousecenter_w, int ghosthousecen
             i = -2;
             while (i <= 2)
             {
-                Feld[ghosthousecenter_h-i][ghosthousecenter_w + 3] = 'O'; // Top Wall of the ghost house
+                Feld[ghosthousecenter_h-i][ghosthousecenter_w - 3] = 'O'; // Top Wall of the ghost house
                 i += 1;
             }
             i = -2;
             while (i <= 2)
             {
-                Feld[ghosthousecenter_h+i][ghosthousecenter_w + 3] = 'O'; // Bottom Wall of the ghost house
+                Feld[ghosthousecenter_h+i][ghosthousecenter_w + 4] = 'O'; // Bottom Wall of the ghost house
                 i += 1;
             }
         }
