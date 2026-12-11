@@ -2,7 +2,116 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-int Generator(int height, int width, bool queerformat, char Feld[15][15])
+int CreateGhosthouse(int withisuneven, int ghosthousecenter_w, int ghosthousecenter_h, char Feld[60][60])
+{
+    // Function implementation
+    int col = 0;
+    int row = 0;
+    int i;
+    //Ghosthouse Generation
+    while (true)
+    {
+        if (widthisuneven)
+        {
+            i = -2;
+            while (i <= 2)
+            {
+                Feld[ghosthousecenter_h-1][ghosthousecenter_w + i] = 'X'; // Top Wall of the ghost house
+                i += 1;
+            }
+            i = -2;
+            while (i <= 2)
+            {
+                Feld[ghosthousecenter_h+1][ghosthousecenter_w + i] = 'X'; // Bottom Wall of the ghost house
+                i += 1;
+            } 
+            Feld[ghosthousecenter_h][ghosthousecenter_w + 2] = 'X';
+            Feld[ghosthousecenter_h][ghosthousecenter_w - 2] = 'X';
+            Feld[ghosthousecenter_h][ghosthousecenter_w] = 'G'; // Center of the ghost house
+            Feld[ghosthousecenter_h][ghosthousecenter_w - 1] = 'G'; // Left of the center
+            Feld[ghosthousecenter_h][ghosthousecenter_w + 1] = 'G'; // Right of the center
+            Feld[ghosthousecenter_h - 1][ghosthousecenter_w] = 'G'; // Above the center
+            //Create the walkable fields around the ghost house
+            i = -3;
+            while (i <= 3)
+            {
+                Feld[ghosthousecenter_h-2][ghosthousecenter_w + i] = 'O'; 
+                i += 1;
+            }
+            i = -3;
+            while (i <= 3)
+            {
+                Feld[ghosthousecenter_h+2][ghosthousecenter_w + i] = 'O'; 
+                i += 1;
+            }
+            i = -2;
+            while (i <= 2)
+            {
+                Feld[ghosthousecenter_h-i][ghosthousecenter_w + 3] = 'O'; // Top Wall of the ghost house
+                i += 1;
+            }
+            i = -2;
+            while (i <= 2)
+            {
+                Feld[ghosthousecenter_h+i][ghosthousecenter_w + 3] = 'O'; // Bottom Wall of the ghost house
+                i += 1;
+            }
+
+        }
+        else
+        {
+            i = -2;
+            while (i <= 3)
+            {
+                Feld[ghosthousecenter_h-1][ghosthousecenter_w + i] = 'X'; // Top Wall of the ghost house
+                i += 1;
+            }
+            i = -2;
+            while (i <= 3)
+            {
+                Feld[ghosthousecenter_h+1][ghosthousecenter_w + i] = 'X'; // Bottom Wall of the ghost house
+                i += 1;
+            } 
+            Feld[ghosthousecenter_h][ghosthousecenter_w + 3] = 'X';
+            Feld[ghosthousecenter_h][ghosthousecenter_w - 2] = 'X';
+            Feld[ghosthousecenter_h][ghosthousecenter_w] = 'G'; // Center of the ghost house
+            Feld[ghosthousecenter_h][ghosthousecenter_w - 1] = 'G'; // Left of the center
+            Feld[ghosthousecenter_h][ghosthousecenter_w + 1] = 'G'; // Right of the center
+            Feld[ghosthousecenter_h][ghosthousecenter_w + 2] = 'G'; // Right of the center
+            Feld[ghosthousecenter_h - 1][ghosthousecenter_w] = 'G'; // Above the center
+            Feld[ghosthousecenter_h - 1][ghosthousecenter_w+1] = 'G'; // Above the center
+             //Create the walkable fields around the ghost house
+            i = -3;
+            while (i <= 3)
+            {
+                Feld[ghosthousecenter_h-2][ghosthousecenter_w + i] = 'O'; 
+                i += 1;
+            }
+            i = -3;
+            while (i <= 3)
+            {
+                Feld[ghosthousecenter_h+2][ghosthousecenter_w + i] = 'O'; 
+                i += 1;
+            }
+            i = -2;
+            while (i <= 2)
+            {
+                Feld[ghosthousecenter_h-i][ghosthousecenter_w + 3] = 'O'; // Top Wall of the ghost house
+                i += 1;
+            }
+            i = -2;
+            while (i <= 2)
+            {
+                Feld[ghosthousecenter_h+i][ghosthousecenter_w + 3] = 'O'; // Bottom Wall of the ghost house
+                i += 1;
+            }
+        }
+
+    }
+    return 0;
+}
+
+int Generator(int height, int width, bool queerformat, char Feld[60][60])
 {
     // Function implementation
     int ghosthousecenter_w = (width / 2)-1;
@@ -11,10 +120,12 @@ int Generator(int height, int width, bool queerformat, char Feld[15][15])
     printf("Generating the game field...\n");
     int row, col;
     col = 0;
+    // Top wall
     while (col < width) {
         Feld[row][col] = 'X'; // Top wall
         col += 1    ;
     }
+    CreateGhosthouse(widthisuneven, ghosthousecenter_w, ghosthousecenter_h, Feld);
     col = 0;
     row = 1;
     while (true)
@@ -28,18 +139,14 @@ int Generator(int height, int width, bool queerformat, char Feld[15][15])
         {
             Feld[row][col] = 'X'; // Right wall
         }
-        //Ghosthouse Generation Uneven Width
-        else if (row >= ghosthousecenter_h - 1 && row <= ghosthousecenter_h + 1 && col >= ghosthousecenter_w - 2 && col <= ghosthousecenter_w + 2 && widthisuneven)
+        else if (Feld[row][col] == 'G' || Feld[row][col] == 'X' || Feld[row][col] == 'I' || Feld[row][col] == 'P' || Feld[row][col] == 'O')
         {
-            if ((row == ghosthousecenter_h - 1 && col != ghosthousecenter_w)  || row == ghosthousecenter_h + 1 || col == ghosthousecenter_w - 2 || col == ghosthousecenter_w + 2)
-            {
-                Feld[row][col] = 'X'; // Ghosthouse Wall
-            }
+            // Do nothing, keep the ghost house field as is
+        }
+        //Generation around the Ghosthouse
+        else if (Feld[row+1][col] == 'O')
+        {
             
-            else
-            {
-                Feld[row][col] = 'G'; // Ghosthouse Walkable Field
-            }
         }
         // Warp Portal Generation
         /*
@@ -82,7 +189,7 @@ int main()
 {
     int height, width;
     char formatChoice;
-    char Feld[15][15];
+    char Feld[60][60];
     bool queerformat;
     while (true) {
         printf("Wollen sie im normalen Format oder im Queer Format generieren? (n/q): ");    
