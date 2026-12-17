@@ -216,7 +216,7 @@ int main()
 {
     int height, width;
     char formatChoice;
-    char Feld[60][60];
+    char Feld[60][60] = {0}; // Initialize the array with zeros
     bool queerformat;
     while (true) {
         printf("Wollen sie im normalen Format oder im Queer Format generieren? (n/q): ");    
@@ -228,7 +228,8 @@ int main()
         else {
             break; // Valid input, exit the loop
         }
-        if (formatChoice == 'q' || formatChoice == 'Q');
+
+        if (formatChoice == 'q' || formatChoice == 'Q')
         {
             queerformat = true;
         }
