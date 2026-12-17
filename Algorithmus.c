@@ -134,7 +134,6 @@ int Generator(int height, int width, bool queerformat, char Feld[60][60])
         {
             Feld[row][col] = 'X'; // Left wall
         }
-
         else if (col == width - 1)
         {
             Feld[row][col] = 'X'; // Right wall
@@ -173,6 +172,12 @@ int Generator(int height, int width, bool queerformat, char Feld[60][60])
             else{
                 Feld[row][col] = 'O'; // Walkable field
             }
+        }
+        //Generation at the right Wall
+        else if (col+3 == width && Feld[row-1][col] == 'O' && Feld[row-1][col+1] == 'O' && Feld[row-2][col+1] == 'X'        )
+        {
+            //prevent dead end at the right wall
+            Feld[row][col] = 'X'; // Wall
         }
         // Warp Portal Generation
         /*
