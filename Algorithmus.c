@@ -179,7 +179,7 @@ int Generator(int height, int width, bool queerformat, char Feld[60][60])
             //prevent dead end at the right wall
             Feld[row][col] = 'X'; // Wall
         }
-        else if (col+2 == height && Feld[row][col-1] == 'X' && Feld[row-1][col] == 'O' && Feld[row-1][col+1] == 'O')
+        else if (row+2 == height && Feld[row][col-1] == 'X' && Feld[row-1][col] == 'O' && Feld[row-1][col+1] == 'O')
         {
             //prevent dead end at the bottom wall
             Feld[row][col] = 'X'; // Wall
