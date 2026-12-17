@@ -174,9 +174,14 @@ int Generator(int height, int width, bool queerformat, char Feld[60][60])
             }
         }
         //Generation at the right Wall
-        else if (col+3 == width && Feld[row-1][col] == 'O' && Feld[row-1][col+1] == 'O' && Feld[row-2][col+1] == 'X'        )
+        else if (col+3 == width && Feld[row-1][col] == 'O' && Feld[row-1][col+1] == 'O' && Feld[row-2][col+1] == 'X')
         {
             //prevent dead end at the right wall
+            Feld[row][col] = 'X'; // Wall
+        }
+        else if (col+2 == height && Feld[row][col-1] == 'X' && Feld[row-1][col] == 'O' && Feld[row-1][col+1] == 'O')
+        {
+            //prevent dead end at the bottom wall
             Feld[row][col] = 'X'; // Wall
         }
         // Warp Portal Generation
