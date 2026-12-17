@@ -139,7 +139,7 @@ int Generator(int height, int width, bool queerformat, char Feld[60][60])
         {
             Feld[row][col] = 'X'; // Right wall
         }
-        else if (Feld[row][col] == 'G' || Feld[row][col] == 'X' || Feld[row][col] == 'I' || Feld[row][col] == 'P' || Feld[row][col] == 'O')
+        else if (Feld[row][col] == 'G' || Feld[row][col] == 'X' || Feld[row][col] == 'I' || Feld[row][col] == 'O')
         {
             // Do nothing, keep the ghost house field as is
         }
@@ -228,7 +228,14 @@ int main()
         else {
             break; // Valid input, exit the loop
         }
-        bool queerformat = (formatChoice == 'q' || formatChoice == 'Q');
+        if (formatChoice == 'q' || formatChoice == 'Q');
+        {
+            queerformat = true;
+        }
+        else
+        {
+            queerformat = false;
+        }
     }
     if (queerformat)
     {
