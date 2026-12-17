@@ -184,6 +184,11 @@ int Generator(int height, int width, bool queerformat, char Feld[60][60])
             //prevent dead end at the bottom wall
             Feld[row][col] = 'X'; // Wall
         }
+        else if (row+2 == height && col+2 == width && (Feld[row][col-1] == 'X' || Feld[row-1][col] == 'X'))
+        {
+            //prevent dead end at the bottom right
+            Feld[row][col] = 'X'; // Wall
+        }
         // Warp Portal Generation
         /*
         else if (row == ghosthousecenter_h && col == ghosthousecenter_w)
