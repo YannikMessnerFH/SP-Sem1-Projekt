@@ -19,7 +19,7 @@ int CreateGhosthouse(bool widthisuneven, int ghosthousecenter_w, int ghosthousec
             }
             i = -2;
             while (i <= 2)
-            {
+            {                
                 Feld[ghosthousecenter_h+1][ghosthousecenter_w + i] = 'X'; // Bottom Wall of the ghost house
                 i += 1;
             } 
@@ -45,15 +45,16 @@ int CreateGhosthouse(bool widthisuneven, int ghosthousecenter_w, int ghosthousec
             i = -2;
             while (i <= 2)
             {
-                Feld[ghosthousecenter_h-i][ghosthousecenter_w - 3] = 'O'; // Top Wall of the ghost house
+                Feld[ghosthousecenter_h-i][ghosthousecenter_w - 3] = 'O'; 
                 i += 1;
             }
             i = -2;
             while (i <= 2)
             {
-                Feld[ghosthousecenter_h+i][ghosthousecenter_w + 3] = 'O'; // Bottom Wall of the ghost house
+                Feld[ghosthousecenter_h+i][ghosthousecenter_w + 3] = 'O'; 
                 i += 1;
             }
+            break; // Exit the loop after generating the ghost house
 
         }
         else
@@ -103,6 +104,7 @@ int CreateGhosthouse(bool widthisuneven, int ghosthousecenter_w, int ghosthousec
                 Feld[ghosthousecenter_h+i][ghosthousecenter_w + 4] = 'O'; // Bottom Wall of the ghost house
                 i += 1;
             }
+            break; // Exit the loop after generating the ghost house
         }
 
     }
@@ -112,8 +114,8 @@ int CreateGhosthouse(bool widthisuneven, int ghosthousecenter_w, int ghosthousec
 int Generator(int height, int width, bool queerformat, char Feld[60][60])
 {
     // Function implementation
-    int ghosthousecenter_w = (width / 2)-1;
-    int ghosthousecenter_h = (height / 2)-1;
+    int ghosthousecenter_w = (width / 2);
+    int ghosthousecenter_h = (height / 2);
     bool widthisuneven = (width % 2 == 1);
     printf("Generating the game field...\n");
     int row, col;
@@ -144,7 +146,33 @@ int Generator(int height, int width, bool queerformat, char Feld[60][60])
         //Generation around the Ghosthouse
         else if (Feld[row+1][col] == 'O')
         {
-            
+            if (Feld[row-1][col-1] == 'O' && Feld[row-1][col] == 'O' && Feld[row][col-1] == 'O')
+            {
+                //2x2 block of walkable fields detected, place a wall to prevent it
+                Feld[row][col] = 'X'; // Wall
+            }
+            else if (Feld[row+1][col-1] == 'O' && Feld[row][col-1] == 'O')
+            {
+                //2x2 block of walkable fields detected, place a wall to prevent it
+                Feld[row][col] = 'X'; // Wall
+            }
+            else if (Feld[row-1][col] == 'X' && Feld[row-1][col+1] == 'O' && Feld[row-1][col+2] == 'O')
+            {
+                Feld[row][col] = 'X';
+            }
+            else{                
+                Feld[row][col] = 'O'; // Walkable field
+            }
+        }
+        else if (Feld[row][col+1] == 'O')
+        {
+            if (Feld[row-1][col+1] == 'O' && Feld[row-1][col] == 'O')
+            {
+                Feld[row][col] = 'X';
+            }
+            else{
+                Feld[row][col] = 'O'; // Walkable field
+            }
         }
         // Warp Portal Generation
         /*
@@ -180,6 +208,7 @@ int Generator(int height, int width, bool queerformat, char Feld[60][60])
             row += 1;
         }
     }
+    Feld[ghosthousecenter_h+2][ghosthousecenter_w] = 'P'; // Spawn Field
     return 0;
 }
 
