@@ -2,6 +2,131 @@
 #include <stdio.h>
 #include <stdbool.h>
 
+int DisplayMap(int height, int width, char Feld[60][60])
+{
+    //Umwandeln des des Charfelds in eine lesbare Form und Ausgabe auf der Konsole
+    int row, col;
+    row = 0;
+    col = 0;
+    char DisplayFeld[60][60] = {0}; // Initialize the display array with zeros
+    while (row < height)
+    {
+        while (col < width)
+        {
+                if (Feld[row][col] == 'O')
+                {
+                DisplayFeld[row][col] = ' '; // Fill empty cells with walkable field character
+                }
+                else if (Feld[row][col] == 'X')
+                {
+                // All surrounding cells are walls
+                    if (Feld[row-1][col] == 'X' && Feld[row][col-1] == 'X' && Feld[row+1][col] == 'X' && Feld[row][col+1] == 'X')
+                    {
+                        DisplayFeld[row][col] = 0xCE; // Fill wall cells with wall character
+                    }
+                    // 3 Surrounding cells are walls
+                    else if (Feld[row-1][col] == 'X' && Feld[row][col+1] == 'X' && Feld[row][col-1] == 'X')
+                    {
+                        DisplayFeld[row][col] = 0xCA; // Fill wall cells with wall character
+                    }
+                    else if (Feld[row+1][col] == 'X' && Feld[row][col-1] == 'X' && Feld[row-1][col] == 'X')
+                    {
+                        DisplayFeld[row][col] = 0xB9; // Fill wall cells with wall character
+                    }
+                    else if (Feld[row+1][col] == 'X' && Feld[row][col-1] == 'X' && Feld[row][col+1] == 'X')
+                    {
+                        DisplayFeld[row][col] = 0xCB; // Fill wall cells with wall character
+                    }
+                    else if (Feld[row+1][col] == 'X' && Feld[row-1][col] == 'X' && Feld[row][col+1] == 'X')
+                    {
+                        DisplayFeld[row][col] = 0xCC; // Fill wall cells with wall character
+                    }
+                    // 2 Surrounding cells are walls
+                    else if (Feld[row-1][col] == 'X' && Feld[row][col-1] == 'X')
+                    {
+                        DisplayFeld[row][col] = 0xBC; // Fill wall cells with wall character
+                    }
+                    else if (Feld[row+1][col] == 'X' && Feld[row][col-1] == 'X')
+                    {
+                        DisplayFeld[row][col] = 0xBB; // Fill wall cells with wall character
+                    }
+                    else if (Feld[row+1][col] == 'X' && Feld[row][col+1] == 'X')
+                    {
+                        DisplayFeld[row][col] = 0xC9; // Fill wall cells with wall character
+                    }
+                    else if (Feld[row-1][col] == 'X' && Feld[row][col+1] == 'X')
+                    {
+                        DisplayFeld[row][col] = 0xC8; // Fill wall cells with wall character
+                    }
+                    else if (Feld[row-1][col] == 'X' && Feld[row+1][col] == 'X')
+                    {
+                        DisplayFeld[row][col] = 0xBA; // Fill wall cells with wall character
+                    }
+                    else if (Feld[row][col+1] == 'X' && Feld[row][col-1] == 'X')
+                    {
+                        DisplayFeld[row][col] = 0xCD; // Fill wall cells with wall character
+                    }
+                    // 1 Surrounding cell is a wall
+                    else if (Feld[row-1][col] == 'X' || Feld[row+1][col] == 'X')
+                    {
+                        DisplayFeld[row][col] = 0xBA; // Fill wall cells with wall character
+                    }
+                    else if (Feld[row][col+1] == 'X' || Feld[row][col-1] == 'X')
+                    {
+                        DisplayFeld[row][col] = 0xCD; // Fill wall cells with wall character
+                    }
+                    // No surrounding cells are walls
+                    else
+                    {
+                        DisplayFeld[row][col] = 0xCF; // Fill wall cells with wall character
+                    }
+                }
+                else if (Feld[row][col] == 'G')
+                {
+                    DisplayFeld[row][col] = 0x23; // Fill ghost house cells with ghost house character
+                }
+                /*else if (Feld[row][col] == 'I')
+                {
+                    DisplayFeld[row][col] = 0xA7; // Fill warp portal cells with warp portal character
+                }*/
+                else if (Feld[row][col] == 'P')
+                {
+                    DisplayFeld[row][col] = 0xDB; // Fill spawn field cells with spawn field character
+                }
+                col += 1;
+            }
+            col = 0;
+            row += 1;
+        }
+        // Display the array
+        //printf("Das Spielfeld wird mit folgenden Zeichen dargestellt: \n X ist eine Wand \n O ist ein begehbares Feld \n G ist ein Feld des Geisterhauses \n I ist das Warpportal \n P ist das Spawnfeld \n Spielfeld: \n ");
+        printf("Spielfeld: \n ");
+        printf("-------------------------------------------------------\n    ");
+        for (int i = 0; i < height; i++)
+        {
+            for (int j = 0; j < width; j++)
+            {
+                printf("%c", DisplayFeld[i][j]);
+            }
+            printf("\n    ");
+        }
+        printf("-------------------------------------------------------\n");
+
+        printf("Spielfeld: \n ");
+        printf("-------------------------------------------------------\n    ");
+        for (int i = 0; i < height; i++)
+        {
+            for (int j = 0; j < width; j++)
+            {
+                printf("%c", Feld[i][j]);
+            }
+            printf("\n    ");
+        }
+        printf("-------------------------------------------------------\n");
+
+    return 0;
+}
+
 int CreateGhosthouse(bool widthisuneven, int ghosthousecenter_w, int ghosthousecenter_h, char Feld[60][60])
 {
     // Function implementation
@@ -111,7 +236,7 @@ int CreateGhosthouse(bool widthisuneven, int ghosthousecenter_w, int ghosthousec
     return 0;
 }
 
-int Generator(int height, int width, bool queerformat, char Feld[60][60])
+int Generator(int height, int width, bool queerformat, char Feld[60][60], int seed)
 {
     // Function implementation
     int ghosthousecenter_w = (width / 2);
@@ -155,7 +280,7 @@ int Generator(int height, int width, bool queerformat, char Feld[60][60])
                 //2x2 block of walkable fields detected, place a wall to prevent it
                 Feld[row][col] = 'X'; // Wall
             }
-            else if (Feld[row-1][col] == 'X' && Feld[row-1][col+1] == 'O' && Feld[row-1][col+2] == 'O')
+            else if (Feld[row-1][col] == 'X' && Feld[row-1][col+1] == 'O' && Feld[row-1][col+2] == 'X')
             {
                 Feld[row][col] = 'X';
             }
@@ -172,6 +297,11 @@ int Generator(int height, int width, bool queerformat, char Feld[60][60])
             else{
                 Feld[row][col] = 'O'; // Walkable field
             }
+        }
+        // Prevent dead end left from the ghost house
+        else if (Feld[row][col+2] == 'O' && Feld[row-1][col] == 'X' && Feld[row-1][col+1] == 'O' && Feld[row-1][col+2] == 'O')
+        {
+            Feld[row][col] = 'X';
         }
         //Generation at the right Wall
         else if (col+3 == width && Feld[row-1][col] == 'O' && Feld[row-1][col+1] == 'O' && Feld[row-2][col+1] == 'X')
@@ -206,6 +336,7 @@ int Generator(int height, int width, bool queerformat, char Feld[60][60])
         {
             Feld[row][col] = 'X'; // Bottom wall
         }
+        // Implementing generation based on seeds or random.
         else{
             Feld[row][col] = 'O'; // Walkable field
         }
@@ -230,6 +361,7 @@ int Generator(int height, int width, bool queerformat, char Feld[60][60])
 int main()
 {
     int height, width;
+    int seed = 0; // Placeholder for seed value, can be modified as needed
     char formatChoice;
     char Feld[60][60] = {0}; // Initialize the array with zeros
     bool queerformat;
@@ -303,24 +435,23 @@ int main()
             }
         }
     }
-    Generator(height, width, queerformat, Feld);
+    /*printf("Geben Sie einen Seed-Wert ein (0 für Zufall): ");
+    scanf("%d", &seed);
+    if (seed == 0) {
+        printf("Zufälliger Seed wird generiert...\n");
+        seed = rand() % 1000; // Random seed generation with 1000 values may be lowered.
+    }
+    else {
+        printf("Seed-Wert %d wird verwendet.\n", seed);
+    }
+    */
+    Generator(height, width, queerformat, Feld, seed);
     printf("Spielfeld wurde generiert.\n");
     printf("Wollen Sie das Spielfeld anzeigen? (j/n): ");
     char choice;
     scanf(" %c", &choice);
     if (choice == 'j' || choice == 'J')
     {
-        // Display the array
-        printf("Das Spielfeld wird mit folgenden Zeichen dargestellt: \n X ist eine Wand \n O ist ein begehbares Feld \n G ist ein Feld des Geisterhauses \n I ist das Warpportal \n P ist das Spawnfeld \n Spielfeld: \n ");
-        printf("-------------------------------------------------------\n    ");
-        for (int i = 0; i < height; i++)
-        {
-            for (int j = 0; j < width; j++)
-            {
-                printf("%c ", Feld[i][j]);
-            }
-            printf("\n    ");
-        }
-        printf("-------------------------------------------------------\n");
+        DisplayMap(height, width, Feld);
     }
 }
